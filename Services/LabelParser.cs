@@ -109,6 +109,7 @@ public class LabelParser
             Http2Support = GetProxyBoolLabel(labels, "proxy", prefix, "ssl.http2", index, GetConfigBool("NPM_PROXY_HTTP2", false)),
             HstsEnabled = GetProxyBoolLabel(labels, "proxy", prefix, "ssl.hsts", index, GetConfigBool("NPM_PROXY_HSTS", false)),
             HstsSubdomains = GetProxyBoolLabel(labels, "proxy", prefix, "ssl.hsts.subdomains", index, GetConfigBool("NPM_PROXY_HSTS_SUBDOMAINS", false)),
+            TrustForwardedProto = GetProxyBoolLabel(labels, "proxy", prefix, "ssl.trustforwardedproto", index, GetConfigBool("NPM_PROXY_TRUST_FORWARDED_PROTO", false)),
             AdvancedConfig = GetProxyLabelValue(labels, "proxy", prefix, "advanced.config", index) ?? string.Empty,
         };
 
@@ -286,6 +287,7 @@ public class LabelParser
             Http2Support = config.Http2Support ? 1 : 0,
             HstsEnabled = config.HstsEnabled ? 1 : 0,
             HstsSubdomains = config.HstsSubdomains ? 1 : 0,
+            TrustForwardedProto = config.TrustForwardedProto ? 1 : 0,
             AdvancedConfig = config.AdvancedConfig,
             Meta = new Dictionary<string, object>
             {
@@ -339,6 +341,7 @@ public class ProxyConfiguration
     public bool Http2Support { get; set; }
     public bool HstsEnabled { get; set; }
     public bool HstsSubdomains { get; set; }
+    public bool TrustForwardedProto { get; set; }
 }
 
 public class StreamConfiguration
