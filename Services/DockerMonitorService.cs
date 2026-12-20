@@ -47,6 +47,10 @@ public class DockerMonitorService : BackgroundService
             // Start monitoring for events
             await MonitorDockerEvents(stoppingToken);
         }
+        catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+        {
+            // Normal host shutdown.
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Fatal error in Docker Monitor Service");
@@ -88,23 +92,17 @@ public class DockerMonitorService : BackgroundService
             }
         };
 
-        var progress = new Progress<Message>(message =>
+        var events = new ContainerEventQueue();
+        var processing = events.ProcessAsync(HandleContainerEvent, _logger, stoppingToken);
+        try
         {
-            try
-            {
-                if (message.Type == "container")
-                {
-                    HandleContainerEvent(message, stoppingToken).GetAwaiter().GetResult();
-                }
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error handling Docker event: {Action} for {ID}",
-                    message.Action, message.Actor?.ID);
-            }
-        });
-
-        await _dockerClient.System.MonitorEventsAsync(eventParameters, progress, stoppingToken);
+            await _dockerClient.System.MonitorEventsAsync(eventParameters, events, stoppingToken);
+        }
+        finally
+        {
+            events.Complete();
+            await processing;
+        }
     }
 
     private async Task HandleContainerEvent(Message message, CancellationToken stoppingToken)
@@ -137,7 +135,7 @@ public class DockerMonitorService : BackgroundService
                     await _syncOrchestrator.ProcessContainer(containerId, containerName, container.Config.Labels, stoppingToken);
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!stoppingToken.IsCancellationRequested)
             {
                 _logger.LogError(ex, "Error inspecting container {ContainerId} for {Action} event", containerId, action);
             }
