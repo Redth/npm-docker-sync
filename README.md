@@ -310,7 +310,7 @@ docker run -d \
 ## How It Works
 
 1. On startup, the service performs an initial scan of all existing containers
-2. It monitors Docker events for container start, stop, update, and destroy events
+2. It handles Docker lifecycle events in arrival order. If a container restarts while its proxy is being deleted, the start waits for deletion to finish before checking the labels again.
 3. When a container with `npm.*` or `npm-*` labels is detected:
    - The labels are parsed into a proxy configuration
    - A label hash is computed to detect changes
