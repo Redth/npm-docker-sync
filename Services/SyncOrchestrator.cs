@@ -592,6 +592,7 @@ public class SyncOrchestrator
             if (config.AllowWebsocketUpgrade) options.Add("websockets");
             if (config.Http2Support) options.Add("http2");
             if (config.HstsEnabled) options.Add("hsts");
+            if (config.TrustForwardedProto) options.Add("trustforwardedproto");
             if (config.CachingEnabled) options.Add("cache");
             if (config.BlockExploits) options.Add("block_exploits");
             var optionsStr = options.Count > 0 ? string.Join("+", options) : "none";
@@ -622,6 +623,7 @@ public class SyncOrchestrator
                 if (config.AllowWebsocketUpgrade) options.Add("websockets");
                 if (config.Http2Support) options.Add("http2");
                 if (config.HstsEnabled) options.Add("hsts");
+                if (config.TrustForwardedProto) options.Add("trustforwardedproto");
                 if (config.CachingEnabled) options.Add("cache");
                 if (config.BlockExploits) options.Add("block_exploits");
                 var optionsStr = options.Count > 0 ? string.Join("+", options) : "none";

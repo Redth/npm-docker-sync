@@ -443,6 +443,7 @@ public class NpmResourceSyncer
             http2_support = host.Http2Support,
             block_exploits = host.BlockExploits,
             caching_enabled = host.CachingEnabled,
+            trust_forwarded_proto = host.TrustForwardedProto,
             allow_websocket_upgrade = host.AllowWebsocketUpgrade,
             access_list_id = MapAccessListId(host.AccessListId),
             advanced_config = host.AdvancedConfig ?? "",

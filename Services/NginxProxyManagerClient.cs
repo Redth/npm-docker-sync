@@ -407,6 +407,10 @@ public class ProxyHost
     [JsonConverter(typeof(BoolToIntConverter))]
     public int HstsSubdomains { get; set; }
 
+    [JsonPropertyName("trust_forwarded_proto")]
+    [JsonConverter(typeof(BoolToIntConverter))]
+    public int TrustForwardedProto { get; set; }
+
     [JsonPropertyName("allow_websocket_upgrade")]
     [JsonConverter(typeof(BoolToIntConverter))]
     public int AllowWebsocketUpgrade { get; set; }
@@ -461,6 +465,9 @@ public class ProxyHostRequest
 
     [JsonPropertyName("hsts_subdomains")]
     public int HstsSubdomains { get; set; } = 0;
+
+    [JsonPropertyName("trust_forwarded_proto")]
+    public int TrustForwardedProto { get; set; } = 0;
 }
 
 public class Certificate
